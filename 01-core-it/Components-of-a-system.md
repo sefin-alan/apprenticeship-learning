@@ -119,3 +119,17 @@ There are 2 main types of server infrastructure, on premises and cloud.
 **Blade Servers** look similar to tower servers but only contain the cpu, memory, networking connection components, the other components are stored in the server chassis. This means that blade servers are smaller and can be orientated vertically in a server rack to fit a greater number of servers in a given space compared to rack servers. Organisations can benefit from using them as they consume less power, are easy to switch out and replace, require few cables, and offer greater processing power in relation to the space they take up.
 
 **Mainframe servers** are a set of large and powerful computers which are capable of handling and processing large amounts of data quickly. They are measured in millions of instructions per second (MIPS) as they are built to be reliable for large-scale transaction processing. Transactions in this context, can refer to disk read/writes, operating system calls, or some form of data transfer from one subsytem to another. The mean time between faults (MTBF) is also recorded for these transactions and are listed in years. Mainframe computers are used in large organisations such as banks, government departments, and large corporations due to the need of such large-scale transactions constantly taking place.
+
+### Clustering
+
+A cluster is a group of linked computers also known as **nodes** that work together as a single system. Server clustering can be optimised for 3 different goals:
+
+- High availability/Failover: This set of servers includes redundant nodes/spare capacity that can take the place of a node that has stopped functioning thus helping to ensure that even if some hardware fails, the service can still stay operational. This is done via a heartbeat signal which is exchanged at regular intervals between the cluster components and so if a device fails to send this signal consecutively for a set number of times, it will be marked as a failed node and the other devices will take over the processing of the network data. The concept of how the devices take over this workload will be elaborated on further later on down this page.
+
+- Load balancing: This is the process of linking a number of servers together to share a workload while a load balancer distributes requests among them. They appear as a single server which allows a user to only need to connect to one shared address or name. This provides a better end-user experience as performance is increased by sharing the workload between multiple servers and availability is strengthened by the load balancer which uses health checks to stop traffic being sent to a failed server.
+
+![Diagram showing where load balancers fit in the structure of a service](<images/Load balancing.png>)
+
+- Computation Clustering: Computational clusters are where many servers combine their processing power to work on one large task. The job is split into parts that are processed in parallel and the results are combined, so that it finishes much faster than on a single server. This is useful for large organisations that need to perform trillions of calculations quickly such as engineering companies who need to model 3D prototypes, or statistical organisations that need to scour millions of data sets to draw correlations.
+
+A single cluster can combine more than one goal but this would only be done with the needs and capabilities of the organisation in mind.
