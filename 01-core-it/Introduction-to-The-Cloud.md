@@ -74,8 +74,4 @@ Data Centers are the means of using cloud computing, they are full of identical 
 
 **Elasticity** used in the context of cloud computing relates to the amount of choice cloud services provide an organisation to fully customise their IT environment, and then lets them use only the resources they require.
 
-**Big Data** is easier and cheaper to manage in cloud computing, cloud suppliers provide the resources to handle large, complicated data sets and will offer specialised managed Big Data services to run workloads on and schedule activity. These mean organisations can focus on the data processing and not worry about the maintenance or underlying architecture. 
-
-
-
-
+**Big Data** is easier and cheaper to manage in cloud computing, cloud suppliers provide the resources to handle large, complicated data sets and will offer specialised managed Big Data services to run workloads on and schedule activity. These mean organisations can focus on the data processing and not worry about the maintenance or underlying architecture.
