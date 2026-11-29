@@ -46,9 +46,11 @@ Data Centers are the means of using cloud computing, they are full of identical 
 
 **Infrastructure as a Service (IaaS)**
 
--  An **IaaS** provides servers, storage/data, and firewalls/security
+-  An **IaaS** provides virtualised servers, storage/data, and firewalls/security
 - Organisations can use this to recreate IT infrastructure, define networks, have application servers run inside those networks, and installing and configuring application software on those servers
 - Organisation has large degree of control over what software is running in the cloud while provider manages hardware provision
+
+**Examples of IaaS:** Amazon Web Services (AWS) EC2 and Microsoft Azure
 
 **Platform as a Service (PaaS)**
 
@@ -62,7 +64,7 @@ Data Centers are the means of using cloud computing, they are full of identical 
 - A **SaaS** goes the furthest in controlling the cloud services of an organisation, SaaS providers host and manage software applications, underlying infrastructure, and handle any maintenance like software upgrades and seucrity patching.
 - The organisation’s only responsibility is for configuring end-user access, and company-specific data and settings. Users access SaaS applications through a user interface and an application programme interface (API) – which enables developers to customise and integrate the software with existing data and applications.  
 
-**Examples of SaaS:** Salesforce.com, Microsoft Office 365 and Google Apps.
+**Examples of SaaS:** Salesforce.com and Microsoft Office 365
 
 **Summary:** When cloud service providers supply infrastructure as a service **(IaaS)**, a resource could refer to a single server. In platform as a service **(PaaS)** a resource could refer to several components working together to provide a single service, and in software as a service **(SaaS)** a resource could be the entire application, or an individual component in that application.
 
