@@ -315,11 +315,10 @@ RAID 0: Striping without parity
 
 ![Diagram of RAID 0 Structure](images/RAID0.png)
 
-- Data is split into blocks (often 64 KB, though the stripe size is configurable) and spread across multiple disks.
+- Data is split into blocks and striped across multiple disks.
 - Reads and writes are fast, because data can be handled by several disks at the same time.
 - It has **no redundancy**. If one drive fails, the entire array fails, because part of the data is missing. The only recovery is from a backup.
 - Typically only used where speed matters more than protecting the data.
-- Mirroring two RAID 0 stripes gives **RAID 0+1**. Striping across mirrored pairs gives **RAID 10 (1+0)**, which is generally more fault tolerant.
 
 RAID 1: Mirroring
 
@@ -327,17 +326,32 @@ RAID 1: Mirroring
 
 - All data on one drive is duplicated on a second drive, so if either drive fails, no data is lost.
 - A good entry-level redundant system.
-- **Downside:** The cost per megabyte is twice that of a single drive, because two drives are needed to store the same data (50% usable capacity).
+- The cost per megabyte is twice that of a single drive, because two drives are needed to store the same data (50% usable capacity).
 
 RAID 5: Striping with parity
 
 ![Diagram of RAID 5 Structure](images/RAID5.png)
 
 - Combines three or more disks and protects against the loss of any one disk.
-- Like RAID 0, data is striped across multiple disks, so reads are fast. Writes are slower, because parity has to be calculated and written each time.
-- Unlike RAID 0, parity information is stored, so if a disk fails, the lost data can be reconstructed from the parity data.
-- While a disk is failed, the array is **degraded**. It still works, but is slower and has no redundancy left until the failed disk is replaced and rebuilt.
-- Has been one of the most common types found in industry. For very large disks, RAID 6 or RAID 10 are often preferred, as long rebuild times increase the risk of a second failure.
+- Data is striped across multiple disks, so reads are fast.
+- Has been one of the most common types found in industry. For very large disks, RAID 10 is often preferred, as long rebuild times increase the risk of a second failure.
+- Parity information is stored so that if a block is lost, it can be reconstructed from the parity block and the remaining blocks in the same stripe, using XOR. The XOR rule compares bits in the same position across the blocks: if two bits differ, the result is 1, and if they match, it is 0.
+
+**Example: Creating a parity block**
+
+Take A = 1010, B = 0110 and C = 0011:
+
+B         0 1 1 0
+C         0 0 1 1
+          -------
+B XOR C   0 1 0 1
+
+B XOR C   0 1 0 1
+A         1 0 1 0
+          -------
+Parity    1 1 1 1
+
+Each stripe has its own parity block, calculated from that stripe's blocks only, and stored on a different disk each time.
 
 RAID 10 (1+0): Mirroring and striping
 
