@@ -313,6 +313,8 @@ RAID comes in several levels (traditionally levels 0 to 6), but only three are t
 
 RAID 0: Striping without parity
 
+![Diagram of RAID 0 Structure](images/RAID0.png)
+
 - Data is split into blocks (often 64 KB, though the stripe size is configurable) and spread across multiple disks.
 - Reads and writes are fast, because data can be handled by several disks at the same time.
 - It has **no redundancy**. If one drive fails, the entire array fails, because part of the data is missing. The only recovery is from a backup.
@@ -321,11 +323,15 @@ RAID 0: Striping without parity
 
 RAID 1: Mirroring
 
+![Diagram of RAID 1 Structure](images/RAID1.png)
+
 - All data on one drive is duplicated on a second drive, so if either drive fails, no data is lost.
 - A good entry-level redundant system.
 - **Downside:** The cost per megabyte is twice that of a single drive, because two drives are needed to store the same data (50% usable capacity).
 
 RAID 5: Striping with parity
+
+![Diagram of RAID 5 Structure](images/RAID5.png)
 
 - Combines three or more disks and protects against the loss of any one disk.
 - Like RAID 0, data is striped across multiple disks, so reads are fast. Writes are slower, because parity has to be calculated and written each time.
@@ -333,10 +339,12 @@ RAID 5: Striping with parity
 - While a disk is failed, the array is **degraded**. It still works, but is slower and has no redundancy left until the failed disk is replaced and rebuilt.
 - Has been one of the most common types found in industry. For very large disks, RAID 6 or RAID 10 are often preferred, as long rebuild times increase the risk of a second failure.
 
-### Comparison
+RAID 10 (1+0): Mirroring and striping
 
-| Level | Technique | Minimum disks | Survives | Usable capacity |
-|-------|-----------|---------------|----------|-----------------|
-| 0 | Striping | 2 | No disk failures | 100% |
-| 1 | Mirroring | 2 | One disk failure | 50% |
-| 5 | Striping with parity | 3 | One disk failure | All but one disk's worth |
+![Diagram of RAID 10 Structure](images/RAID10.png)
+
+- Combines four or more disks into mirrored pairs, then stripes blocks across the pairs. It benefits from the fault tolerance of RAID 1 and the speed of RAID 0.
+- Each block is written to both disks in a pair, so each pair holds an exact copy of its data.
+- Like RAID 0, blocks are striped across the pairs, so reads and writes are fast. Unlike RAID 5, there is no parity to calculate, so rebuilds will also be quicker. 
+- Only 50% of the disk space is usable, like RAID 1, so it costs more per megabyte than RAID 5.
+- Often chosen for databases and other workloads that need both speed and reliability, and for very large disks where RAID 5 rebuild times are a risk.
