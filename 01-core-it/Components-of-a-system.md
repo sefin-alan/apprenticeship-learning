@@ -217,6 +217,105 @@ Key considerations for **software**:
 
 - The tools used to monitor, update and manage the servers (monitoring, patching, remote management and logging tools). These must be compatible with the OS and hypervisor, otherwise they can't see or control what's running on them. Examples of these, respectively, are SolarWinds, Intune, RDP and Event Viewer.
 
+## Server Power Supply
+
+### Estimating power demand
+
+Estimating power demand is a big challenge for data centre designers. It is easier for smaller installation but there is generally no absolute answer asdifferent servers have different power supply requirements.
+
+- The Power Supply (PSU) Converts Alternating Current (AC) power into the various Direct Current (DC) voltages that server components need.
+- Efficiency of this is typically quoted as 65% to 85% for older units, modern high-efficiency units can exceed 90%. 
+- The lost energy becomes **waste heat**, which the cooling system must reduce. A 1 kW power supply may generate about 300 W of waste heat. Blade servers can consume more than 14 kW per rack.
+- Efficiency also drops when a power supply is lightly loaded. With redundant power supplies sharing the load, best-case utilisation is below 50% each, which is in the less efficient range.
+
+Key Considerations for Power:
+
+- Which electrical circuits to bring to each rack
+- The number and type of outlets on the rackmount power distribution units (PDUs)
+- The features needed in the PDUs
+- Remote management of power distribution
+
+An **Uninterruptible Power Supply (UPS)** is a must in any server environment, though not exclusive to servers. It is essentially a large bank of batteries placed between the incoming mains power and the attached devices.
+
+- Backup power takes over when the mains fails. How long it lasts depends on its size, from 3 or 4 minutes to 3 or 4 hours. This gives administrators time to perform an **orderly shutdown** and avoid data loss
+- Orderly shutdowns are where the system is closed down properly, saving data and stopping services, instead of power being cut suddenly.
+- Some UPS systems also use current suppressors to suppress power surges, protecting equipment.
+- Some also inform administrators of unusual power dips or spikes, so faults can be investigated.
+
+The UPS can be one of three types:
+
+| Type | How it works | Switchover delay | Typical use |
+|---|---|---|---|
+| Double conversion/Online | Incoming AC is converted to DC (keeping the batteries charged) and back to AC to power the devices. The batteries are always in the circuit. | None | Corporate and data centre |
+| Line interactive | Works the same as a double conversion UPS, but monitors the quality of power passing through. Boosts the voltage in a brown-out, reduces it in a surge, and switches to battery in an outage. | Very short | Small to mid-size business |
+| Standby/Offline | Keeps the batteries charged, and passes mains power directly to the devices. Sensors detect a voltage drop and switch to battery. | Momentary, which can affect sensitive equipment | Home or small office |
+
+## Server Performance and Maintenance
+
+### Hardware bottlenecks
+
+The hardware must satisfy the expected performance goals, and it's important to understand the role the server will play. A **bottleneck** is the slowest part, which limits the whole system. Hardware issues include:
+
+- Insufficient processing ability​
+- Insufficient memory (Cache and RAM)​
+- Slow storage access​ (If the disks can't read or write fast enough)
+- Slow bus speeds​ (The bus is the pathway carrying data between components)
+- Insufficient network access​
+
+### Software and configuration
+
+- Server applications often need specific configuration options, which can interfere with other applications on the same server.
+- Antivirus and other security software slow file access, because files are scanned before use.
+- If a server has too many roles (file server, web server, DNS and so on), each role affects the overall performance.
+
+### Network issues
+
+- Delay (latency) refers to how long a packet takes to cross the network. In a reliable protocol, where the receiver acknowledges data, it can be measured as **round-trip time**.
+- Packet loss is where intermediary devices lose packets due to errors, an overloaded network, or intentional discarding to enforce a service level.
+- In a reliable protocol, lost packets are resent. This causes two delays, the time to resend the data, and the wait until the data is received in the correct order before it passes up the protocol stack.
+- **Throughput is the amount of traffic the network can carry, usually measured in a unit such as kilobits per second. Essentially, throughput is the number of lanes on a highway, and delay (latency) is its speed limit.
+
+### Monitoring and baselines
+
+Performance and resource monitoring is needed to make sure servers run efficiently.
+
+- A **baseline** records normal performance. Performance logs are an easy way to establish one. They're collected by an internal system monitor and analysed with an application, even something as simple as Excel. Performance monitoring tools can be used to monitor in real time or to review historical data.
+
+Baseline information is used for:
+  - Capacity planning
+  - Trend analysis to predict future usage
+  - Optimisation
+  - Determining the causes of performance changes
+  - Troubleshooting
+
+### Server maintenance
+
+Hardware parts can fail and software can develop issues. Without a maintenance plan, a server can fail, causing:
+
+- Client frustration
+- Employee frustration
+- Missed deadlines
+- Missed or delayed communications
+- Lost productivity
+- Lost revenue or sales
+
+A **server maintenance plan** is a specific list of scheduled maintenance that must occur to maintain both the warranty and the performance of the equipment. It has three primary aspects:
+
+**Scheduled maintenance**
+
+- Regular backups of data, refreshing key programs, and running diagnostic programs. This is done by technical staff trained in the OS and applications on the server
+- The server usually has to be removed from the production environment, so the work is scheduled outside normal business hours.
+
+**Application of patches**
+
+- The process of applying patches is usually as follows: back up the data, take the server offline, apply the patch, test the functionality, then return the server to production.
+- In a cluster, nodes can be patched one at a time without taking the service offline.
+
+**Overall system maintenance**
+
+- Frequency of this varies but should incldue non-software tasks such as power supply checks, hardware replacement and tape drive cleaning.
+- Often scheduled around long weekends, when demand is expected to drop.
+
 ## Storage
 
 Storage can be split into 3 main solutions:
