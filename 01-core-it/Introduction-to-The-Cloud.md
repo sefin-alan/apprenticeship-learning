@@ -50,6 +50,16 @@ Data Centers are the means of using cloud computing, they are full of identical 
 - Organisations can use this to recreate IT infrastructure, define networks, have application servers run inside those networks, and installing and configuring application software on those servers
 - Organisation has large degree of control over what software is running in the cloud while provider manages hardware provision
 
+IaaS clouds often offer customers access to resources such as:
+
+Multiple operating systems (Windows, Linux, UNIX)
+File or object storage
+Firewalls
+Load balancers
+Virtual Local Area Networks (VLANs)
+Clustering services
+GPU processing (for high processing demands – e.g., computer aided design, games development, etc.)
+
 **Examples of IaaS:** Amazon Web Services (AWS) EC2 and Microsoft Azure
 
 **Platform as a Service (PaaS)**
@@ -67,6 +77,8 @@ Data Centers are the means of using cloud computing, they are full of identical 
 **Examples of SaaS:** Salesforce.com and Microsoft Office 365
 
 **Summary:** When cloud service providers supply infrastructure as a service **(IaaS)**, a resource could refer to a single server. In platform as a service **(PaaS)** a resource could refer to several components working together to provide a single service, and in software as a service **(SaaS)** a resource could be the entire application, or an individual component in that application.
+
+![Diagram of types of cloud computing as a service and the degree of control the user has](<images/Evolution of cloud computing.png>)
 
 ### Benefits of Cloud Services
 
