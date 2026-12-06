@@ -1,0 +1,92 @@
+# Web Protocols
+
+## Key Concepts
+
+- The internet is the global network of connected computers
+- The World Wide Web (WWW), Email, Voice over IP (VoIP), and file transfer are examples of services than run on the internet
+- Each have their own protocols so that different computers can communicate
+
+## The Web
+
+The web is based on a basic client/server relationship. The client device (Web browser) connects across the internet to a server which responds to its requests with either the requested data or an error message. Web servers themselves can provide the entire data payload, or communicate with other third-party servers to retrive data and pass it on to the client. The primary mechanism of this communication is the **HTTP** protocol suite.
+
+Hypertext Markup Language **(HTML)** is the language of the web. It was originally designed to display simple text documents, but additional tools (browser plug-ins such as Flash, which are now obsolete) allowed for other media to be incorported such as audio and video (Modern HTML5 has built-in support for audio and video).
+
+There are 3 distinct models for web design:
+
+- Those that rely on **browser capabiliites** (client side)
+- Those that rely on **server-side** technologies (meaning that the server builds the page first)
+- Those that use both (used by most modern sites)
+
+### URLs, URNs, and URIs
+
+A **URL** (Uniform Resource Locator) is the term in popular use for the address of a website or resource. For example, `https://www.google.com/` is a full URL, whereas `google.com` is only the domain name.
+
+A **URI** (Uniform Resource Identifier/Identifier) is a unique sequence of characters used by web technologies to identify a resource. The resource can be physical or logical (a web page, a person, a place and so on).
+
+A **URN** (Uniform Resource Name) is a URI that identifies a resource by a unique, persistent **name**, regardless of where it's stored. It is used to define namespaces (sets of unique names) that remain available over long periods of time, using persistent identifiers. For example, `urn:isbn:0451450523` names a book by its ISBN.
+
+**The relationship between them**
+
+- URI is the umbrella term. URLs and URNs are two kinds of URI.
+- A **URL** is a URI that identifies a resource by its **location** and includes the protocol used to access it and where it is, while a URN identifies a resource by its unique permanent name, regardless of where it's stored
+
+**Breakdown of a URL**
+
+- Example: `https://www.example.com:443/docs/page.html?id=5#top`
+- **Scheme (protocol):** `https`, how the resource is accessed
+- **Host:** `www.example.com`, the domain name of the server
+- **Port:** `443`, optional, identifies the service on the server
+- **Path:** `/docs/page.html`, the resource on the server
+- **Query:** `?id=5`, extra information passed to the server
+- **Fragment:** `#top`, a position within the page
+
+### HTTP (Hypertext Transfer Protocol)
+
+HTTP was designed to transfer web pages, but is also used to move other kinds of data over the internet. It is the most widely used protocol on the internet as every day, billions of HTTP requests and responses pass between HTTP **clients** (typically browsers) and HTTP **servers**.
+
+HTTP is **stateless**, which means that each request is independent and so the server doesn't remember earlier requests. This is why cookies are used to remember things between requests.
+
+When a client connects to a server, it sends a request using one of eight methods. The **target resource** is the thing being requested, such as a page or file.
+
+- **GET:** Requests a copy of the target resource. It is by far the most common method on the web today. It retrieves data and doesn't change anything.
+
+- **HEAD:** Identical to GET, except the server must not send a message body in the response. It still sends the same header fields it would have sent for a GET. Useful for retrieving **meta-information** (information about the resource, such as its size or type) in the response headers without transporting the whole content.
+
+- **POST:** Submits data to be processed (e.g. from an HTML form) to the identified resource. The data is in the **body** of the request. It may create a new resource, update existing ones, or both.
+
+- **PUT:** Uploads a representation of the specified resource to the server, for example when an image is uploaded from the client device.
+
+- **DELETE:** Requests that the **origin server** (the server that holds the resource) remove the association between the target resource and its current functionality. Essentially, a request to delete the resource.
+
+- **TRACE:** Echoes back the received request, so the client can see what is being received at the other end of the request chain, for testing or diagnostics. It is often disabled on servers for security reasons.
+
+- **OPTIONS:** Requests information about the communication options available for the target resource, at the origin server or an intermediary. It lets a client find out the options or requirements of a resource, or the capabilities of a server, without performing any action on the resource.
+
+- **CONNECT:** Converts the request connection into a transparent TCP/IP tunnel, usually so that encrypted communication (HTTPS) can pass through an unencrypted HTTP **proxy** (an intermediary server that forwards requests).
+
+- **PATCH:** Makes partial updates to a resource
+
+**Requests and headers**
+
+When a client sends a request, it may include **request headers**: additional information or instructions for the server to act upon. Examples are **Host** (which website is wanted), **Accept** (which formats the client can handle) and **Cookie**.
+
+**Response codes**
+
+When a HTTP server receives a request, it must issue a response. The response tells the client either that the request was valid and will be processed, or that an error occurred and it cannot be processed. Codes can also redirect the client to a different resource.
+
+Response codes are defined in RFC 9110 (an RFC is a formal internet standards document). They are grouped by their first digit:
+
+- **1xx, informational:** passes information to the client.
+
+- **2xx, success:** the request was received, understood and accepted. The most common is **200 OK**. 
+
+- **3xx, redirection:** the requested resource has moved. The server sends the new location, and the client issues a new request to it e.g. 301 Moved Permanently.
+
+- **4xx, client error:** the server cannot fulfil the request because the request is incorrect in some way. The most common examples are: 404 Not Found, 400 Bad Request, 401 Unauthorised, 403 Forbidden.
+
+- **5xx, server error:** the server cannot fulfil the request because of an internal server error e.g. 500 Internal Server Error, 503 Service Unavailable.
+
+**Example of a GET request and a 200 OK response**
+
+![Example of a GET request in HTTP from the client and the HTTP response code 200 "OK" from the server.](<images/HTTP Communication.png>)
