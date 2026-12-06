@@ -90,3 +90,44 @@ Response codes are defined in RFC 9110 (an RFC is a formal internet standards do
 **Example of a GET request and a 200 OK response**
 
 ![Example of a GET request in HTTP from the client and the HTTP response code 200 "OK" from the server.](<images/HTTP Communication.png>)
+
+**HTTP cookies** are used to identify the browser on a device to a webiste. If the cookie is cleared, the website sees a new visitor.
+
+They let the website track the user's actions on the site and store useful information, such as the contents of a shopping basket on an online shop.
+
+As mentioned [previously](#http-hypertext-transfer-protocol), HTTP is a **stateless** protocol: there is no way to tell whether two HTTP actions are related or separate. **State** means remembering the context of earlier actions.
+
+In early web implementations this wasn't an issue, because every HTTP request was treated as a separate event
+
+- Modern web implementations, such as e-commerce, need to maintain state across multiple HTTP events as the site needs to identify an individual user to create a proper interaction. For example, when shopping online on Amazon:
+
+You request the product page (event 1).
+You click "Add to basket" (event 2).
+You click "View basket" (event 3). Amazon knows to add products to your basket, based on the identifying cookie on your PC.
+
+Each of these is a separate request, and because HTTP is stateless, the server treats each one as unrelated to the last. Without a cookie, event 3 wouldn't know that you added something in event 2. With a cookie, your browser sends the same identifying value each time, so the server can link the three events together and show your basket. This example shows how cookies work from the **client-side** perspective.
+
+From a **server-side** perspective, the web server instructs the client to store a small piece of data containing an identifying value: the cookie. On further requests to that server, the client sends the cookie back, and the server acts on it according to the logic programmed on the server.
+
+If a server uses cookies and receives a request that doesn't contain a cookie header, it issues a **Set-Cookie response header** containing the cookie data. The client extracts the data from the Set-Cookie header and stores it, typically under the domain name of the server that issued it. The browser then only sends the cookie back to that domain.
+
+**Example:**
+
+1. The browser requests a page and has no cookie for that site.
+2. The server replies with the page and a header such as `Set-Cookie: sessionid=a8f3k29x`.
+3. The browser stores the cookie.
+4. On every later request to that site, the browser sends the header `Cookie: sessionid=a8f3k29x`.
+5. The server uses that value to recognise the browser and load its basket.
+
+Many cookies contain random strings that are meaningless to anyone or anything other than the originator (the server that created them). When the server receives the cookie, it uses the cookie data as a reference to look up the real data in a database, such as the user's basket. Not all cookies work this way as some store the data directly, such as a language or theme preference. Storing only a random ID is safer, because nothing sensitive sits on the user's device.
+
+**Types of Cookies**
+
+- **Session cookies** are deleted when the browser closes.
+- **Persistent cookies** have an expiry date and last longer, for example to keep you logged in.
+- **First-party cookies** come from the site you're visiting
+- **Third-party cookies** come from other domains, such as advertisers, and are used to track users across sites.
+
+**Important note**
+
+- UK GDPR and PECR require consent for non-essential cookies, which is why websites show cookie banners.
