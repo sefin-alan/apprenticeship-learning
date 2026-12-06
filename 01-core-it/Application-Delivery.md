@@ -10,6 +10,8 @@ A hypervisor is used to run multiple operating systems on one computer. A hyperv
 
 There are 2 types of hypervisors
 
+![Diagram of the structure of both hypervisor types](<images/Hypervisor Type.png>)
+
 1. Type 1 (native) hypervisors run directly on host hardware to control hardware and manage guest operating systems. These are also called bare metal hypervisors
 
 2. Type 2 (hosted) hypervisors run inside a conventional operating system. The host OS is level 1, the hypervisor is level 2, the guest VMs are level 3.
