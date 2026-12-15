@@ -131,3 +131,77 @@ Many cookies contain random strings that are meaningless to anyone or anything o
 **Important note**
 
 - UK GDPR and PECR require consent for non-essential cookies, which is why websites show cookie banners.
+
+### Web Browsers
+
+A web browser is a set of distinct utilities that work together to deliver the ability to 'browse the web', below are the components that generally make up a web browser:
+
+- The **GUI** is where the user interacts with the browser and typically includes the URL bar, back and forward buttons, home, refresh and stop buttons, and bookmarks.
+
+- All browsers can decode and render the HTML that web pages are written in which is done by the **rendering engine**. This displays the requested content on the screen. It parses (reads and analyses) the HTML tags, then uses either its own style rules or those from CSS to build a **render tree** and then a render layout, which displays the content. HTML is parsed into a DOM tree (a structured model of the page), combined with CSS into the render tree, laid out (positions and sizes calculated), and then painted on screen
+
+- The **browser engine** connects the user interface to the rendering engine. It queries and manipulates the rendering engine according to the inputs from the various user interfaces.
+
+- **Networking** handles communication to and from the network stack (typically the TCP/IP stack, the layered networking software in the operating system).
+
+- The **JavaScript engine**, like the rendering engine, is designed to interpret the JavaScript code in a web page. Modern engines (V8, SpiderMonkey) usually compile the code as it runs, which is faster than purely interpreting it.
+
+- The UI backend draws basic **widgets** (small interface elements) such as drop-down lists and windows, as directed by the HTML code.
+
+- A database on the local drive of the computer where the browser is installed stores files such as the browsing cache (saved copies of pages and files to speed up reloads), cookies, search history, bookmarks and saved passwords.
+
+- The components are arranged in layers: the user interface at the top, the browser engine and rendering engine in the middle, networking, the JavaScript engine and the UI backend along the bottom, and data storage running alongside all of them.
+
+
+**Example:**
+
+1. You type a URL in the GUI.
+2. The browser engine passes the request to networking, which fetches the HTML.
+3. The rendering engine parses the HTML and applies CSS.
+4. The JavaScript engine runs any scripts on the page.
+5. The UI backend draws the elements on screen.
+6. Data storage saves cookies and cached files for next time the page is requested.
+
+**Rendering engines**
+
+- When a page's HTML is retrieved, the rendering engine handles it and defines how the page appears to the end user.
+- Different manufacturers use different rendering engines/agents. Some license their proprietary technology to other manufacturers.
+
+- **Trident:** Produced by Microsoft. It drove all versions of Internet Explorer and Skype but Microsoft Edge now uses Blink.
+
+- **Gecko:** Produced by the Mozilla Corporation. Used by Firefox and many other open-source software utilities.
+
+- **Presto:** Produced by Opera Software for its Opera browser. Also used in the Nintendo DSi and Wii games consoles and some Adobe products. In 2013, Opera moved to the WebKit rendering engine. Presto has been discontinued, and Opera now uses Blink.
+
+- **WebKit:** An open-source rendering engine developed jointly by many organisations, including Apple, KDE, Nokia, Google, RIM, Palm and Samsung. Variants of WebKit drive many different web applications. It is the engine in Apple's Safari browser.
+
+- **Blink:** Until 2013, Google Chrome used WebKit. Google then produced a **fork** (a copy of open-source code that is developed separately from then on) called Blink. Blink is part of Google's Chromium open-source project, and is now the engine inside Chrome. Most browsers today use Blink, Gecko (Firefox) or WebKit (Safari).
+
+### HTML (Hypertext Markup Language)
+
+HTML was originally designed as a purely text-based system. The web now includes images, video, audio, live data streaming and more, all of which must be managed by HTML and additional tools. The latest version of HTML, HTML5, reduced this by adding built-in support for audio and video. Since 2019, HTML has been maintained as a continuously updated "HTML Living Standard" with no version numbers, so "HTML5" is effectively the current HTML.
+
+HTML describes a page using **tags**: labels in angle brackets that mark up the content and tell the browser how to treat it.
+
+![Table displaying common HTML Tags](<images/HTML Tags.png>)
+
+**Delivering HTML pages: static pages**
+
+- The easiest page to create is a **static** HTML page, which the browser can render directly.
+- It presents information only in HTML. It may contain **hyperlinks** (clickable links) to other HTML pages, but it gives the user nothing except its content. It isn't interactive, and doesn't change by itself, so it isn't **dynamic**.
+- An automated process can update static pages, for example an overnight **batch process** (a job that runs at a set time). This was used in the past, but it only changes the page on a schedule and doesn't improve the user experience much.
+
+Other technologies used alongside HTML allow for user interaction: 
+
+- XML (a markup language for structuring and exchanging data)
+
+- JavaScript (a programming language that runs in the browser and makes pages interactive)
+
+- CSS (controls how a page looks and mainly handles presentation rather than any interaction)
+
+- Flash & Silverlight (plug-in technologies for multimedia and applications. Both are no longer supported by Adobe and Microsoft respectively)
+
+- AJAX (a technique where JavaScript sends requests to the server in the background and updates part of a page without reloading the whole page. Modern sites more often send data as JSON instead of XML, but the technique is the same)
+
+### XML (Extensible Markup Language)
+
